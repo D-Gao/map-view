@@ -1,0 +1,265 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: #a81616;
+  --secondary-foreground: #ffffff;
+  --tertiary: #39b54a;
+  --tertiary-foreground: #f15a24;
+  --quaternary: #f15a24;
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+  --background: #ffffca; /* oklch(1 0 0); */
+  --foreground: oklch(0.145 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --tertiary: #39b54a;
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-tertiary: var(--tertiary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-tertiary-foreground: var(--tertiary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-quaternary: var(--quaternary);
+
+  --color-rosso-100: #ca3833;
+  --color-rosso-800: #a81616;
+  --color-arancio-300: #f7931e;
+  --color-verde-100: #00cc99;
+  --color-verde-300: #39b54a;
+  --color-verde-600: #00a99d;
+  --color-verde-900: #006837;
+
+  --shadow-hard: 10px 10px 0px 0px var(--color-verde-900);
+  --shadow-soft: 3px 3px 0px 0px var(--color-verde-900);
+  --shadow-medium: 4px 2px 0px 0px var(--tw-shadow-color, var(--color-verde-600));
+  --shadow-stripes:
+    0px 30px 0px 0px var(--tw-shadow-color, var(--color-verde-100)),
+    0px -30px 0px 0px var(--tw-shadow-color, var(--color-verde-100));
+  --shadow-post: 5px 5px 3px 4px rgba(0, 0, 0, 0.1);
+
+  --text-shadow-medium: 4px 2px 0px var(--tw-text-shadow-color, var(--color-verde-600));
+
+  --font-caprasimo: var(--font-caprasimo), serif;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  * {
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-zen-maru-gothic), sans-serif;
+  }
+  section {
+    /* Adjust this value to match your header height + some spacing */
+    /* scroll-margin-top: 10px; */
+  }
+}
+
+.shake {
+  animation-name: shaking;
+  animation-duration: 3s;
+  animation-delay: 1s;
+  animation-iteration-count: infinite;
+}
+
+@keyframes shaking {
+  0% {
+    transform: rotate(0deg);
+    transform-origin: center;
+  }
+
+  10% {
+    transform: rotate(-1deg);
+    transform-origin: center;
+  }
+
+  25% {
+    transform: rotate(1deg);
+    transform-origin: center;
+  }
+
+  35% {
+    transform: rotate(0deg);
+    transform-origin: center;
+  }
+
+  50% {
+    transform: rotate(-1deg);
+    transform-origin: center;
+  }
+
+  60% {
+    transform: rotate(0deg);
+    transform-origin: center;
+  }
+
+  75% {
+    transform: rotate(1deg);
+    transform-origin: center;
+  }
+
+  85% {
+    transform: rotate(0deg);
+    transform-origin: center;
+  }
+
+  90% {
+    transform: rotate(-1deg);
+    transform-origin: center;
+  }
+
+  100% {
+    transform: rotate(0deg);
+    transform-origin: center;
+  }
+}
+
+.timbro {
+  animation-name: timbro;
+  animation-duration: 400ms;
+  animation-delay: 1s;
+  animation-timing-function: cubic-bezier(0.1, -0.6, 0.2, 0);
+  animation-fill-mode: backwards;
+}
+
+@keyframes timbro {
+  from {
+    opacity: 0;
+    transform: scale(5) rotate(90deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) sotate(0deg);
+  }
+}
+
+.logo-class-name {
+  /* 1. 核心步骤：移除亮度限制 */
+  /* high 表示允许按照屏幕的最大能力去渲染 HDR */
+  /* dynamic-range-limit: high; */
+
+  /* 2. 关键配合：定义一个“比白色更白”的颜色 */
+  /* 普通白色是 1.0, 1.0, 1.0。这里我们设为 1.5 (150% 亮度) 甚至更高 */
+  /* 注意：必须用 color(display-p3 ...) 或 lch() 这种现代颜色格式 */
+  filter: color(display-p3 1.5 1.5 1.5);
+
+  /* 3. 同样的原理应用到辉光上 */
+  /* 这里的阴影颜色也使用了 P3 色域的超亮白 */
+  filter: drop-shadow(0 0 5px color(display-p3 1.2 1.2 1.2 0.8));
+  filter: brightness(6) saturate(1.2);
+}
+
+/* 兼容性写法：检测屏幕是否支持 HDR */
+@media (dynamic-range: high) {
+  .logo-class-name {
+    /* 只有在真 HDR 屏幕上才开启无限模式 */
+    dynamic-range-limit: no-limit;
+    filter: brightness(10);
+  }
+}
